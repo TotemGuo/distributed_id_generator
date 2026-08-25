@@ -1,10 +1,11 @@
 # AGENTS.md
 
-This file provides guidance to ai coding agents when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 
 ## 知名分布式ID开源项目
-以下项目已经clone到了本地：C:\Users\SESA852393\system-design\repos\id-generators
+
+以下为参考的知名分布式 ID 开源项目（GitHub 链接）：
 
 ### CS模式
 - https://github.com/Meituan-Dianping/Leaf
@@ -24,34 +25,34 @@ This file provides guidance to ai coding agents when working with code in this r
 - https://github.com/Ahoo-Wang/CosId
 
 ## 代码阅读约束
-- 你无需再git clone这些项目，直接看`C:\Users\SESA852393\system-design\repos\id-generators`即可。
+- 这些参考项目不在本仓库内；如需深入阅读源码，按需 clone 单个项目，不要一次性 clone 全部。
 - 你应该避免一次性加载、扫描上述项目的所有代码，而是应该按需搜索。
-- 优先使用sub agent模式进行任务执行。
+- 优先使用 sub agent 模式进行任务执行。
 
-## local development environments
+## Cloud Agent Environment
 
-### OS
-Windows 11.
+This repository runs on Cursor Cloud Agents (Linux). Use the following when building or exploring code.
+
+### OS & workspace
+- Linux (Ubuntu-based), x86_64
+- Repository root: `/workspace`
 
 ### JDK
-
-Version: JDK 25.
-
-Java is in: C:\Users\SESA852393\AppData\Local\jdk-25.0.3
-
-Make sure you always use this version for this project.
+- OpenJDK 21 is available on PATH (`java -version`).
+- The `learn-id-generator` module sets `maven.compiler.release` to 25 in `pom.xml`. If compilation fails, install a newer JDK or adjust that property to match the available runtime.
 
 ### Maven
+- Not pre-installed. Install before building, for example:
+  `sudo apt-get update && sudo apt-get install -y maven`
+- Run builds from `learn-id-generator/`: `mvn test`
 
-maven is in: C:\Users\SESA852393\apache-maven-3.9.16
+### Search
+- `rg` (ripgrep) is available on PATH.
+- Prefer built-in search/grep tools when working inside this repository.
 
-The setting file is: C:\Users\SESA852393\Downloads\settings.xml
-
-Make sure you always use this maven and setting file.
-
-### rg
-
-rg tool is in: C:\Program Files\ripgrep
+### Other tools
+- Available: `git`, `curl`, `wget`, `python3`
+- Network egress is unrestricted (clone from GitHub, fetch dependencies, etc.).
 
 ## Tech Document Writing
 
@@ -74,4 +75,3 @@ When users request technical documentation, ensure the following guidelines are 
 4. Text in the Mermaid diagram: Chinese is strictly prohibited; use English to ensure accurate meaning.
 
 5. If the Mermaid diagram contains lines with arrows, their specific meanings must be described in the diagram to avoid drawing lines without explanations.
-
